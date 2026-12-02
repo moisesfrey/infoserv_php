@@ -10,13 +10,7 @@
     <p>Nenhuma pessoa encontrada.</p>
 <?php else: ?>
     <table border="1" cellpadding="8">
-        <tr>
-            <th>ID</th>
-            <th>Nome</th>
-            <th>E-mail</th>
-            <th>Telefone</th>
-            <th>Ações</th>
-        </tr>
+         
 
         <?php foreach ($dados as $pessoa): ?>
             <tr>

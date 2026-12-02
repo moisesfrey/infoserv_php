@@ -1,6 +1,5 @@
-$(document).ready(function (){
-const urlbase = "http://localhost/infoserv_php/";    
-const urlistarPessoas = urlBase + "pessoas";
+$(document).ready(function (){  
+const urlistarPessoas = urlBase + "/pessoas";
 
 
 
