@@ -1,8 +1,15 @@
 <?php
 
-require_once __DIR__ . "/src/kernel/bootstrap.php";
+ini_set('display_errors', '1');
+ini_set('display_startup_errors', '1');
+error_reporting(E_ALL);
 
-$rotas = require APP_PATH . "/rotas/web/rotas.php";
+define("ROOT_PATH", __DIR__); // /var/www/html/infoserv
+define("APP_PATH", ROOT_PATH . "/src"); // /var/www/html/infoserv/src
+
+require_once APP_PATH . "/kernel/bootstrap.php";
+
+$rotas = require_once APP_PATH . "/rotas/web/rotas.php";
 
 $router = new Router($rotas);
 

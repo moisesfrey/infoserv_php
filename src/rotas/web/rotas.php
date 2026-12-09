@@ -6,6 +6,8 @@ return [
     ['GET', '/home', [$homeController, 'listar']],
 
     ['GET', '/login', [$loginController, 'listar']],
+    ['POST', '/login', [$loginController, 'autenticar']],
+    ['POST', '/logout', [$loginController, 'sair']],
 
     ['GET', '/funcionarios', [$funcionarioController, 'listar']],
     ['GET', '/funcionarios/novo', [$funcionarioController, 'novo']],
@@ -14,7 +16,8 @@ return [
     ['POST', '/funcionarios/{id}', [$funcionarioController, 'atualizar']],
     ['POST', '/funcionarios/{id}/deletar', [$funcionarioController, 'deletar']],
 
-    ['GET', '/pessoas', [$pessoaController, 'listar']],
+    ['GET', '/pessoas', [$pessoaController, 'index']],
+    ['GET', '/pessoas/listar', [$pessoaController, 'listar']],
     ['GET', '/pessoas/novo', [$pessoaController, 'novo']],
     ['POST', '/pessoas', [$pessoaController, 'criar']],
     ['GET', '/pessoas/{id}/editar', [$pessoaController, 'editar']],
