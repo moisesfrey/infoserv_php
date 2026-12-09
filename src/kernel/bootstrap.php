@@ -1,39 +1,26 @@
 <?php
 
-session_start();
-
-define("ROOT_PATH", dirname(__DIR__, 2));
-define("APP_PATH", ROOT_PATH . "/src");
+session_start([
+    "use_strict_mode" => 1,
+    "use_only_cookies" => 1,
+    "cookie_httponly" => 1,
+    "cookie_samesite" => "Lax",
+]);
 
 require_once APP_PATH . "/config/app.php";
-require_once APP_PATH . "/kernel/helpers.php";
-require_once APP_PATH . "/kernel/autoload.php";
 require_once APP_PATH . "/config/conexao.php";
-require_once APP_PATH . "/database/BancoDeDados.php";
-require_once APP_PATH . "/database/BaseModel.php";
-require_once APP_PATH . "/controllers/homeController.php";
 
-require_once APP_PATH . "/models/funcionario/FuncionarioModel.php";
-require_once APP_PATH . "/controllers/funcionario/FuncionarioController.php";
+require_once APP_PATH . "/kernel/autoload.php";
+require_once APP_PATH . "/kernel/helpers.php";
 
-require_once APP_PATH . "/models/pessoa/PessoaModel.php";
-require_once APP_PATH . "/controllers/pessoa/pessoaController.php";
-
-require_once APP_PATH . "/models/Usuario/UsuarioModel.php";
-require_once APP_PATH . "/controllers/Usuario/UsuarioController.php";
-
-$homeController = new HomeController();
-
-$loginController= new loginController();
-
+$homeController = new homeController();
 
 $bancoDeDados = new BancoDeDados($conexao);
+
+$loginController = new loginController($bancoDeDados);
+
 $funcionarioModel = new FuncionarioModel($bancoDeDados);
 $funcionarioController = new FuncionarioController($funcionarioModel);
 
 $pessoaModel = new PessoaModel($bancoDeDados);
-$pessoaController = new PessoaController($pessoaModel);
-                
-
-$usuariomodel= new UsuarioModel($bancoDeDados);
-$usuariocontroller = new UsuarioController($usuariomodel);
+$pessoaController = new pessoaController($pessoaModel);

@@ -12,7 +12,7 @@ function url(string $caminho = ""): string
     return $baseUrl . $caminho;
 }
 
-    function view(string $caminho, array $dados = []): void
+function view(string $caminho, array $dados = []): void
 {
     extract($dados);
 

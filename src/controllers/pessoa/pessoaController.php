@@ -10,20 +10,26 @@ class PessoaController extends BaseController
         $this->pessoaModel = $pessoaModel;
     }
 
-    public function listar(): void
+    public function index(): void
+    {
+        $dados["pagina"] = "pessoa/listar";
+        $dados["titulo"] = "Sistema Infoserv - Pessoas";
+        $this->view("principal", $dados);
+    }
+
+    public function listar()
     {
         try {
-            $registros = $this->pessoaModel->listar();
-            $pessoas = $this->criarEntidades($this->entity, $registros);
+            $pessoas = $this->pessoaModel->listar();
         } catch (Exception $erro) {
             $pessoas = [];
 
             $this->mensagemErro("Erro ao listar pessoas: " . $erro->getMessage());
         }
 
-        $this->view("pessoa/listar", [
-            "pessoas" => $pessoas,
-        ]);
+        header('Content-Type: application/json; charset=utf-8');
+        echo json_encode($pessoas); // ARRAY => json
+        exit();
     }
 
     public function novo(): void
@@ -54,27 +60,25 @@ class PessoaController extends BaseController
 
     public function editar(int|string $id): void
     {
+        $codigoHttp = 200;
+
         try {
-            $registros = $this->pessoaModel->listarPorId((int) $id);
-
-            if (empty($registros)) {
-                $this->mensagemErro("Pessoa não encontrada.");
-
-                $this->redirecionar("/pessoas");
-            }
-
-            $pessoa = $this->criarEntidade($this->entity, $registros[0]);
-
-            $this->view("pessoa/form", [
-                "titulo" => "Editar pessoa",
-                "action" => url("/pessoas/{$id}"),
-                "pessoa" => $pessoa,
-            ]);
+            $pessoas = $this->pessoaModel->listarPorId((int) $id);
         } catch (Exception $erro) {
-            $this->mensagemErro("Erro ao buscar pessoa: " . $erro->getMessage());
-
-            $this->redirecionar("/pessoas");
+            $pessoas = [];
+            $this->mensagemErro("Erro ao listar pessoas: " . $erro->getMessage());
         }
+
+        if (empty($pessoas)) {
+            $codigoHttp = 404;
+        }
+
+        $headerNavegador = 'Content-Type: application/json; charset=utf-8';
+        $substituirHeaderOriginal = true;
+
+        header($headerNavegador, $substituirHeaderOriginal, $codigoHttp);
+        echo json_encode($pessoas);
+        exit();
     }
 
     public function atualizar(int|string $id): void
